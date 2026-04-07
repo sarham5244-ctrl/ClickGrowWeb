@@ -1,0 +1,1034 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClickGrow Web — Websites That Get You More Customers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #112848;
+    --blue: #3B82F6;
+    --blue-light: #60A5FA;
+    --blue-glow: rgba(59,130,246,0.18);
+    --white: #FFFFFF;
+    --off-white: #F5F7FA;
+    --grey: #F5F5F5;
+    --text-muted: #94A3B8;
+    --text-body: #CBD5E1;
+    --border: rgba(255,255,255,0.07);
+    --radius: 14px;
+    --radius-lg: 22px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(11,31,58,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.35); }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links {
+    display: flex; gap: 2.2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-body); font-size: 0.9rem; font-weight: 400;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 65% 50%, rgba(59,130,246,0.12) 0%, transparent 70%),
+      linear-gradient(135deg, #0B1F3A 0%, #0d2347 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(to right, #fff 1px, transparent 1px),
+      linear-gradient(to bottom, #fff 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Floating mockup cards */
+  .hero-mockups {
+    position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+    width: 44%; max-width: 560px;
+    display: grid; grid-template-rows: auto auto; gap: 16px;
+    z-index: 1;
+  }
+
+  .mockup-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    animation: float 5s ease-in-out infinite;
+  }
+  .mockup-card:nth-child(2) { animation-delay: -2.5s; margin-left: 10%; }
+
+  .mockup-bar {
+    background: rgba(255,255,255,0.04);
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mockup-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .mockup-dot.red { background: #FF5F57; }
+  .mockup-dot.yellow { background: #FFBD2E; }
+  .mockup-dot.green { background: #28CA42; }
+  .mockup-url {
+    flex: 1; background: rgba(255,255,255,0.06); border-radius: 4px;
+    height: 20px; margin-left: 8px;
+  }
+
+  .mockup-img {
+    width: 100%; height: 160px; object-fit: cover;
+    display: block;
+    /* placeholder gradient */
+    background: linear-gradient(135deg, #112848 0%, #1a3a66 50%, #112848 100%);
+    position: relative;
+  }
+  .mockup-img-placeholder {
+    width: 100%; height: 160px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0f2540 0%, #1c3d70 50%, #0f2540 100%);
+  }
+
+  /* pg4 FlowFix screenshot */
+  .mock-hero-inner {
+    width: 100%; padding: 16px;
+    background: #0e1e33;
+  }
+  .mock-nav-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .mock-logo { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; color: #3B82F6; }
+  .mock-nav-links { display: flex; gap: 8px; }
+  .mock-nav-link { width: 20px; height: 5px; background: rgba(255,255,255,0.3); border-radius: 2px; }
+  .mock-btn-sm { background: #3B82F6; color: #fff; font-size: 0.5rem; padding: 3px 8px; border-radius: 4px; }
+  .mock-headline { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 6px; }
+  .mock-headline span { color: #3B82F6; }
+  .mock-subtext { font-size: 0.5rem; color: rgba(255,255,255,0.5); margin-bottom: 10px; line-height: 1.4; }
+  .mock-btns { display: flex; gap: 6px; }
+  .mock-btn-primary { background: #3B82F6; font-size: 0.5rem; color: #fff; padding: 4px 10px; border-radius: 5px; }
+  .mock-btn-outline { border: 1px solid rgba(255,255,255,0.3); font-size: 0.5rem; color: #fff; padding: 4px 10px; border-radius: 5px; }
+  .mock-stats { display: flex; gap: 12px; margin-top: 10px; }
+  .mock-stat { font-size: 0.65rem; font-weight: 700; color: #3B82F6; }
+  .mock-stat span { display: block; font-size: 0.45rem; color: rgba(255,255,255,0.4); font-weight: 400; }
+
+  /* pg9 reviews card */
+  .mock-reviews-inner { padding: 14px; background: #111f36; }
+  .mock-section-title { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .mock-review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .mock-review-card {
+    background: #172840; border-radius: 6px; padding: 7px;
+    border: 1px solid rgba(59,130,246,0.15);
+  }
+  .mock-stars { color: #F59E0B; font-size: 0.5rem; margin-bottom: 4px; }
+  .mock-review-text { font-size: 0.4rem; color: rgba(255,255,255,0.55); line-height: 1.4; margin-bottom: 5px; }
+  .mock-reviewer { display: flex; align-items: center; gap: 4px; }
+  .mock-avatar { width: 12px; height: 12px; border-radius: 50%; background: #3B82F6; font-size: 0.35rem; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+  .mock-name { font-size: 0.4rem; font-weight: 500; color: rgba(255,255,255,0.7); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 520px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--blue-light); font-size: 0.82rem; font-weight: 500;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 1.8rem;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #22D3EE; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+    color: var(--white);
+  }
+  h1 em { color: var(--blue); font-style: normal; }
+
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--text-body); max-width: 440px;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    padding: 0.85rem 1.8rem; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.45); }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 0.85rem 1.8rem; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--blue); background: rgba(59,130,246,0.1); transform: translateY(-2px); }
+
+  /* ─── TRUST STRIP ─── */
+  #trust {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.4rem 5%;
+  }
+  .trust-inner {
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 0;
+    max-width: 900px; margin: 0 auto;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.6rem 2.5rem;
+    font-size: 0.88rem; font-weight: 500; color: var(--text-body);
+    border-right: 1px solid var(--border);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon { color: var(--blue); font-size: 1.1rem; }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.03em; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-body); line-height: 1.7;
+    max-width: 520px;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ─── PORTFOLIO ─── */
+  #portfolio { background: #0a1c35; }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .portfolio-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(59,130,246,0.3);
+    border-color: rgba(59,130,246,0.4);
+  }
+
+  .portfolio-img-wrap {
+    position: relative; overflow: hidden;
+  }
+
+  /* Actual screenshot images */
+  .portfolio-screenshot {
+    width: 100%; display: block;
+    transition: transform 0.4s;
+  }
+  .portfolio-card:hover .portfolio-screenshot { transform: scale(1.03); }
+
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    background: rgba(11,31,58,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+  .overlay-btn {
+    background: var(--blue); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none;
+  }
+
+  .portfolio-info { padding: 1.2rem 1.4rem 1.5rem; }
+  .portfolio-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+  .portfolio-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem;
+  }
+  .portfolio-desc {
+    font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--navy); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.2rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--blue);
+    transform: scaleY(0); transform-origin: top;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card:hover {
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--blue-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1.2rem;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── HOW IT WORKS ─── */
+  #how { background: #0a1c35; }
+
+  .steps-wrap {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; position: relative;
+  }
+  .steps-wrap::before {
+    content: '';
+    position: absolute; top: 40px; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    z-index: 0;
+  }
+
+  .step-item {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 2rem 1.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .step-number {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--navy-mid);
+    border: 2px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: var(--blue);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 0 8px rgba(59,130,246,0.08);
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .step-item:hover .step-number {
+    box-shadow: 0 0 0 12px rgba(59,130,246,0.14);
+    transform: scale(1.07);
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.7rem;
+  }
+  .step-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; max-width: 240px; }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--navy); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .reviews-grid .review-card:nth-child(4) { grid-column: 1 / 2; }
+  .reviews-grid .review-card:nth-child(5) { grid-column: 2 / 3; }
+
+  .review-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover {
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-4px);
+  }
+
+  .review-stars { color: #F59E0B; font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 0.95rem; color: var(--text-body); line-height: 1.75;
+    font-style: italic; margin-bottom: 1.4rem;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .reviewer-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--blue-glow);
+    border: 2px solid rgba(59,130,246,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--blue-light);
+  }
+  .reviewer-name { font-weight: 500; font-size: 0.92rem; }
+  .reviewer-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: linear-gradient(135deg, #0f2a52 0%, #0B1F3A 100%);
+    text-align: center; padding: 110px 5%;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .cta-label { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 1rem; font-weight: 600; }
+  #cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .cta-sub { font-size: 1rem; color: var(--text-body); line-height: 1.7; margin-bottom: 2.2rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: #080f1e; border-top: 1px solid var(--border); }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-left .section-sub { margin-bottom: 2rem; }
+
+  .contact-detail {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 1rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-info { font-size: 0.9rem; color: var(--text-body); }
+  .contact-info strong { display: block; color: var(--white); margin-bottom: 2px; }
+  .contact-info a { color: var(--blue-light); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+
+  input, textarea, select {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: rgba(59,130,246,0.6);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  }
+  textarea { resize: vertical; min-height: 130px; }
+  ::placeholder { color: var(--text-muted); }
+
+  .form-submit {
+    background: var(--blue); color: var(--white);
+    padding: 0.9rem; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 500;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+  .form-submit:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.4); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050d1a;
+    padding: 2.5rem 5%;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--white); text-decoration: none;
+  }
+  .footer-logo span { color: var(--blue); }
+  footer p { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    .hero-mockups { display: none; }
+    .hero-content { max-width: 100%; }
+    h1 { font-size: 2.4rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .steps-wrap { grid-template-columns: 1fr; gap: 1rem; }
+    .steps-wrap::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-grid .review-card:nth-child(4),
+    .reviews-grid .review-card:nth-child(5) { grid-column: auto; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .trust-item { padding: 0.5rem 1.2rem; }
+    .trust-item:nth-child(even) { border-right: none; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute;
+      top: 70px; left: 0; right: 0;
+      background: var(--navy-mid); padding: 1.5rem 5%;
+      border-bottom: 1px solid var(--border);
+      gap: 1.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Click<span>Grow</span> Web</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Free Preview</a>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now accepting new clients — Perth &amp; Australia-wide
+    </div>
+    <h1>Get More Customers With a Website That <em>Actually Works</em></h1>
+    <p class="hero-sub">We design clean, modern, high-converting websites that help your business stand out and get more calls, bookings, and customers.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">🚀 Get Your Free Website Preview</a>
+      <a href="#portfolio" class="btn-outline">View My Work</a>
+    </div>
+  </div>
+
+  <!-- Floating mockup cards using uploaded screenshots -->
+  <div class="hero-mockups">
+    <div class="mockup-card" style="animation-delay: 0s;">
+      <div class="mockup-bar">
+        <div class="mockup-dot red"></div>
+        <div class="mockup-dot yellow"></div>
+        <div class="mockup-dot green"></div>
+        <div class="mockup-url"></div>
+      </div>
+      <div class="mock-hero-inner">
+        <div class="mock-nav-bar">
+          <div class="mock-logo">⚡ FlowFix</div>
+          <div class="mock-nav-links">
+            <div class="mock-nav-link"></div>
+            <div class="mock-nav-link"></div>
+            <div class="mock-nav-link"></div>
+          </div>
+          <div class="mock-btn-sm">Call Now</div>
+        </div>
+        <div class="mock-headline">Fast &amp; <span>Reliable</span><br>Plumbing Services</div>
+        <div class="mock-subtext">Available 24/7 for all your plumbing needs. From blocked drains to emergency repairs.</div>
+        <div class="mock-btns">
+          <div class="mock-btn-primary">📞 Call Now</div>
+          <div class="mock-btn-outline">Get Help Fast</div>
+        </div>
+        <div class="mock-stats">
+          <div class="mock-stat">500+<span>Jobs Done</span></div>
+          <div class="mock-stat">15+<span>Yrs Exp.</span></div>
+          <div class="mock-stat">24/7<span>Emergency</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mockup-card" style="animation-delay: -2.5s;">
+      <div class="mockup-bar">
+        <div class="mockup-dot red"></div>
+        <div class="mockup-dot yellow"></div>
+        <div class="mockup-dot green"></div>
+        <div class="mockup-url"></div>
+      </div>
+      <div class="mock-reviews-inner">
+        <div class="mock-section-title">What Our Clients Say ⭐</div>
+        <div class="mock-review-grid">
+          <div class="mock-review-card">
+            <div class="mock-stars">★★★★★</div>
+            <div class="mock-review-text">"Absolutely brilliant service from start to finish. Highly recommend."</div>
+            <div class="mock-reviewer">
+              <div class="mock-avatar">JM</div>
+              <div class="mock-name">James M.</div>
+            </div>
+          </div>
+          <div class="mock-review-card">
+            <div class="mock-stars">★★★★★</div>
+            <div class="mock-review-text">"Very professional and easy to work with. Sorted a tricky fault fast."</div>
+            <div class="mock-reviewer">
+              <div class="mock-avatar" style="background:#10B981;">ST</div>
+              <div class="mock-name">Sarah T.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🏘️</span> Designed for Local Businesses</div>
+    <div class="trust-item"><span class="trust-icon">⚡</span> Fast Turnaround</div>
+    <div class="trust-item"><span class="trust-icon">📱</span> Mobile Optimized</div>
+    <div class="trust-item"><span class="trust-icon">📈</span> High-Converting Layouts</div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Websites That Win Customers</h2>
+    <p class="section-sub">Real projects built for local businesses. Every site is crafted to make your phone ring and your inbox fill up.</p>
+  </div>
+
+  <div class="portfolio-grid">
+    <!-- Card 1: FlowFix (pg4.png) -->
+    <div class="portfolio-card reveal">
+      <div class="portfolio-img-wrap">
+        <img src="pg4.png" alt="FlowFix Plumbing Website" class="portfolio-screenshot" style="height: 220px; object-fit: cover; object-position: top;">
+        <div class="portfolio-overlay">
+          <a href="#contact" class="overlay-btn">Build Mine →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Plumbing &amp; Trades</div>
+        <div class="portfolio-name">FlowFix Plumbing</div>
+        <p class="portfolio-desc">Modern, high-converting design built to increase customer calls and trust. Emergency-first layout with 24/7 CTAs that convert.</p>
+      </div>
+    </div>
+
+    <!-- Card 2: Ciao Bella Nails (pg9.png) -->
+    <div class="portfolio-card reveal" style="transition-delay: 0.1s;">
+      <div class="portfolio-img-wrap">
+        <img src="pg9.png" alt="Ciao Bella Nails Website" class="portfolio-screenshot" style="height: 220px; object-fit: cover; object-position: top;">
+        <div class="portfolio-overlay">
+          <a href="#contact" class="overlay-btn">Build Mine →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Beauty &amp; Wellness</div>
+        <div class="portfolio-name">Ciao Bella Nails</div>
+        <p class="portfolio-desc">Warm, luxurious design for a Perth nail salon. Booking-optimised layout with contact details front and centre to fill the appointment book.</p>
+      </div>
+    </div>
+
+    <!-- Card 3: PrimeVolt Reviews (pg3.png) -->
+    <div class="portfolio-card reveal" style="transition-delay: 0.2s;">
+      <div class="portfolio-img-wrap">
+        <img src="pg3.png" alt="PrimeVolt Electricians Reviews Page" class="portfolio-screenshot" style="height: 220px; object-fit: cover; object-position: top;">
+        <div class="portfolio-overlay">
+          <a href="#contact" class="overlay-btn">Build Mine →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Electrical &amp; Services</div>
+        <div class="portfolio-name">PrimeVolt Electrical</div>
+        <p class="portfolio-desc">Dark, authoritative design for an electrician. Trust-building reviews section showcases 5-star feedback from clients across Perth to close new leads instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Everything Your Business Needs Online</h2>
+    <p class="section-sub">From brand new websites to redesigns and integrations — we handle it all so you can focus on running your business.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Website Design</div>
+      <p class="service-desc">A completely custom, professional website designed from scratch to represent your business, impress your customers, and drive more enquiries.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s;">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Website Redesign</div>
+      <p class="service-desc">Got an outdated or underperforming website? We'll give it a full makeover — modern design, faster load times, and a layout that actually converts visitors.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s;">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Mobile Optimisation</div>
+      <p class="service-desc">Over 70% of your customers are on their phone. We make sure your site looks perfect and loads lightning fast on every screen size.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.3s;">
+      <div class="service-icon">📬</div>
+      <div class="service-title">Contact Forms &amp; Google Integration</div>
+      <p class="service-desc">We set up enquiry forms, Google Maps integration, Google Business links, and click-to-call buttons so customers can reach you in seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header reveal" style="text-align:center;">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">Up &amp; Running in 3 Simple Steps</h2>
+    <p class="section-sub" style="margin: 0 auto;">No jargon, no confusion. We keep the process simple so you can focus on your business while we build your online presence.</p>
+  </div>
+
+  <div class="steps-wrap">
+    <div class="step-item reveal">
+      <div class="step-number">1</div>
+      <div class="step-title">We Build a Free Preview</div>
+      <p class="step-desc">We create a real homepage mockup for your business — completely free, no commitment required. See exactly how your site will look before you pay a cent.</p>
+    </div>
+    <div class="step-item reveal" style="transition-delay:0.15s;">
+      <div class="step-number">2</div>
+      <div class="step-title">You Review &amp; Request Changes</div>
+      <p class="step-desc">You get to see your preview and request as many changes as you want. We'll tweak colours, copy, layout — whatever it takes to get it perfect.</p>
+    </div>
+    <div class="step-item reveal" style="transition-delay:0.3s;">
+      <div class="step-number">3</div>
+      <div class="step-title">We Launch Your Website</div>
+      <p class="step-desc">Once you're happy, we take care of everything — hosting setup, going live, and making sure your site is found on Google from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <div class="section-label">Client Reviews</div>
+    <h2 class="section-title">What Business Owners Are Saying</h2>
+    <p class="section-sub">Don't just take our word for it — here's what real clients across Perth and Australia have experienced.</p>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The website completely changed how customers see my business. It looks so professional now and we're getting more calls than ever. Best investment I've made for my plumbing company."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JC</div>
+        <div>
+          <div class="reviewer-name">James Carter</div>
+          <div class="reviewer-role">Owner, Carter Plumbing — Perth, WA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.1s;">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Clean design, fast delivery, and very easy to work with. They built us a free preview first which gave me confidence before committing. Really happy with how the site turned out."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(16,185,129,0.15); color:#34D399; border-color:rgba(16,185,129,0.4);">DM</div>
+        <div>
+          <div class="reviewer-name">Daniel Morris</div>
+          <div class="reviewer-role">Electrician, Morris Electrical — Fremantle</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.2s;">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Didn't expect this level of quality honestly. I've paid for websites before that looked worse than this and cost three times as much. Highly recommend to any tradies looking to get online."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(245,158,11,0.15); color:#FBBF24; border-color:rgba(245,158,11,0.4);">RP</div>
+        <div>
+          <div class="reviewer-name">Ryan Patel</div>
+          <div class="reviewer-role">Builder, Patel Constructions — Subiaco</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.1s;">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My business looks way more professional now. Customers actually comment on how good the website is when they call. The whole process was smooth and I barely had to do anything."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(239,68,68,0.15); color:#F87171; border-color:rgba(239,68,68,0.4);">MT</div>
+        <div>
+          <div class="reviewer-name">Michael Tan</div>
+          <div class="reviewer-role">Cleaning Services — Cottesloe</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal" style="transition-delay:0.2s;">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great experience from start to finish and amazing results. The free preview blew me away — I said yes on the spot. Our booking enquiries have doubled since launch. Couldn't be happier."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:rgba(139,92,246,0.15); color:#A78BFA; border-color:rgba(139,92,246,0.4);">CW</div>
+        <div>
+          <div class="reviewer-name">Chris Walker</div>
+          <div class="reviewer-role">Barber, Walker's Barbershop — Nedlands</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <div class="cta-label">Free Preview — No Obligation</div>
+    <h2>Ready to Get More Customers?</h2>
+    <p class="cta-sub">Get your free website preview today and see exactly how your business could look online — before you spend a single dollar.</p>
+    <a href="#contact" class="btn-primary" style="font-size:1.05rem; padding: 1rem 2.4rem;">Get Started — It's Free →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Build Your Website</h2>
+      <p class="section-sub">Fill in the form and we'll get back to you within 24 hours with your free homepage preview. No pushy sales calls — just results.</p>
+
+      <div class="contact-detail" style="margin-top: 2rem;">
+        <div class="contact-icon">📧</div>
+        <div class="contact-info">
+          <strong>Email us</strong>
+          <a href="mailto:sarham5244@gmail.com">sarham5244@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Based in</strong>
+          Perth, Western Australia — serving businesses nationwide
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">⏱️</div>
+        <div class="contact-info">
+          <strong>Response time</strong>
+          Within 24 hours — usually much faster
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.15s;">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="James Carter" required>
+          </div>
+          <div class="form-group">
+            <label for="business">Business Name</label>
+            <input type="text" id="business" placeholder="Carter Plumbing" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="james@cartplumbing.com.au" required>
+        </div>
+        <div class="form-group">
+          <label for="industry">What type of business?</label>
+          <select id="industry">
+            <option value="" disabled selected>Select your industry</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>Cleaning</option>
+            <option>Beauty / Nails / Hair</option>
+            <option>Building / Construction</option>
+            <option>Landscaping / Gardening</option>
+            <option>Mechanic / Auto</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about your business</label>
+          <textarea id="message" placeholder="E.g. I'm a plumber in Perth looking for a professional website. I currently have no website..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send My Free Preview Request →</button>
+        <div id="form-success" style="display:none; color:#34D399; font-size:0.9rem; text-align:center; padding: 0.5rem 0;">
+          ✅ Thanks! We'll send your free preview within 24 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Click<span>Grow</span> Web</a>
+  <p>© 2025 ClickGrow Web. All rights reserved.</p>
+  <p>Built in Perth, WA 🇦🇺</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      e.target.reset();
+      btn.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, 1200);
+  }
+</script>
+</body>
+</html>
